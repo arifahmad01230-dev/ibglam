@@ -184,7 +184,7 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <p class="eyebrow">Track</p><h2>Track your order or booking</h2>
   <p class="lead">Enter your order or booking reference and the WhatsApp number you used.</p>
   <form class="card" id="tform" novalidate>
-    <label class="l" for="tref">Order reference</label><input class="f" id="tref" placeholder="IBG-XXXXXX-0000" autocapitalize="characters" autocomplete="off">
+    <label class="l" for="tref">Order reference</label><input class="f" id="tref" placeholder="IBO-ABC123" autocapitalize="characters" autocomplete="off">
     <label class="l" for="tphone">WhatsApp number</label><input class="f" id="tphone" type="tel" autocomplete="tel">
     <p class="err" id="terr" role="alert" hidden></p>
     <button class="btn" type="submit">Track order</button>
@@ -202,7 +202,7 @@ form.card .btn{display:block;margin:.5rem auto 0}
 
 <footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">WhatsApp 0806 132 7908</a> · <a href="admin.html">Admin</a></div></footer>
 
-<script>window.IBG_API={url:"https://ebwmfcioneqbuttdblmm.supabase.co/functions/v1/",key:"sb_publishable_7v2BqPBw6CKF3AIpwSPlww_ahIy3erU"};</script>
+<script>window.IBG_API={url:"https://nyqfthvtjtldngbzlrdo.supabase.co/functions/v1/",key:"sb_publishable_gAHONB-eJx8K5eVXhUpxHg_jS1zU4rB"};</script>
 <script>
 (function(){
 var WA="2348061327908",$=function(i){return document.getElementById(i)};
@@ -213,7 +213,7 @@ var isO=kind==="order",btn=document.querySelector(isO?"#form button[type=submit]
 if(!API){local.ref=prefix+"-"+Date.now().toString(36).toUpperCase().slice(-6)+"-"+String(Math.floor(Math.random()*9000)+1000);
 var all=(isO?store():bstore())||[];all.unshift(local);(isO?store:bstore)(all);return done(local.ref)}
 btn.disabled=true;
-call("ibglam-submit",Object.assign({kind:kind},payload)).then(function(r){
+call("ibglam-submit",Object.assign({type:kind},payload)).then(function(r){
 if(r.ok&&r.d.reference)return done(r.d.reference);
 fail(errId,r.d.error||"Something went wrong. Please try again or message us on WhatsApp.")
 }).catch(function(){fail(errId,"We could not reach the server. Check your connection and try again, or message us on WhatsApp.")}).then(function(){btn.disabled=false})}
@@ -251,7 +251,7 @@ if(!name)return fail("err","Enter your full name.");
 if(digits(phone).length<10)return fail("err","Enter a valid WhatsApp number.");
 if(!addr)return fail("err","Enter your delivery city and address.");
 var o={phone:digits(phone).slice(-10),name:name,cats:cats,items:items,addr:addr,at:Date.now(),stage:0};
-submit("order",{name:name,phone:phone,address:addr,categories:cats,items:items,website:""},o,"IBG","err",function(ref){
+submit("order",{name:name,phone:phone,address:addr,categories:cats,items:items},o,"IBO","err",function(ref){
 var msg="Hello ibglam, I just placed an order request. Reference: "+ref+". Name: "+name+". Categories: "+(cats.join(", ")||"none")+". Items: "+(items||"see categories")+". Delivery: "+addr+".";
 $("dref").textContent=ref;$("dwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 $("form").hidden=true;$("done").hidden=false;window.scrollTo(0,0)});
@@ -267,7 +267,7 @@ if(!name)return fail("berr","Enter your full name.");
 if(digits(phone).length<10)return fail("berr","Enter a valid WhatsApp number.");
 if(!loc)return fail("berr","Enter the location of the session.");
 var b={phone:digits(phone).slice(-10),name:name,summary:svc+" on "+date+", "+time+", at "+loc+"."+(note?" Look: "+note:""),stages:BST,stage:0,at:Date.now()};
-submit("booking",{name:name,phone:phone,service:svc,date:date,time:time,location:loc,note:note,website:""},b,"IBK","berr",function(ref){
+submit("booking",{name:name,phone:phone,service:svc,preferred_date:date,preferred_time:time,location:loc,note:note},b,"IBB","berr",function(ref){
 var msg="Hello ibglam, I would like to book a makeup appointment. Reference: "+ref+". Name: "+name+". Service: "+svc+". Date: "+date+", "+time+". Location: "+loc+"."+(note?" Look: "+note:"");
 $("bref").textContent=ref;$("bwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 $("bform").hidden=true;$("bdone").hidden=false;window.scrollTo(0,0)});
@@ -288,7 +288,8 @@ if(!API){var o=(store()||[]).concat(bstore()||[]).filter(function(x){return x.re
 call("ibglam-track",{reference:ref,phone:ph}).then(function(r){
 if(!r.ok)return fail("terr",r.d.error||miss);
 var d=r.d,bk=d.kind==="booking",L=bk?BST:STAGES,K=bk?BS:OS;
-showRes({ref:d.reference,stages:L,stage:Math.max(0,K.indexOf(d.status)),summary:d.summary,cancelled:d.status==="cancelled"})
+var sm=bk?[d.service,[d.preferred_date,d.preferred_time].filter(Boolean).join(", ")].filter(Boolean).join(" | "):[(d.categories||[]).join(", "),d.items].filter(Boolean).join(". ");
+showRes({ref:d.reference,stages:L,stage:Math.max(0,K.indexOf(d.status)),summary:sm,cancelled:d.status==="cancelled"})
 }).catch(function(){fail("terr","We could not reach the server. Please try again.")})});
 })();
 </script>

@@ -71,7 +71,7 @@ select.f{width:auto;margin:0;padding:.6rem 1rem}
 </main>
 <script>
 (function(){
-var BASE="https://ebwmfcioneqbuttdblmm.supabase.co",KEY="sb_publishable_7v2BqPBw6CKF3AIpwSPlww_ahIy3erU";
+var BASE="https://nyqfthvtjtldngbzlrdo.supabase.co",KEY="sb_publishable_gAHONB-eJx8K5eVXhUpxHg_jS1zU4rB";
 var ST={orders:[["received","Request received"],["confirmed","Confirmed"],["packed","Packed"],["out_for_delivery","Out for delivery"],["delivered","Delivered"],["cancelled","Cancelled"]],
 bookings:[["received","Request received"],["confirmed","Confirmed"],["deposit_agreed","Details and deposit agreed"],["completed","Completed"],["cancelled","Cancelled"]]};
 var $=function(i){return document.getElementById(i)},token=null,data={orders:[],bookings:[]},tab="orders";
@@ -106,7 +106,7 @@ if(x.ok){r.status=v;msg.textContent="Saved. The customer will see this when they
 else{sel.value=prev;msg.textContent="";say("de",x.d.error||"Could not save.");if(x.code===401)out(x.d.error)}
 }).catch(function(){sel.value=prev;say("de","Could not reach the server.")}).then(function(){sel.disabled=false})};
 var wa=mk("a","btn alt","WhatsApp customer");wa.target="_blank";wa.rel="noopener";
-wa.href="https://wa.me/234"+r.phone_digits+"?text="+encodeURIComponent("Hello "+r.name+", this is ibglam about your reference "+r.reference+".");
+wa.href="https://wa.me/234"+String(r.phone_digits||r.phone).replace(/\D/g,"").slice(-10)+"?text="+encodeURIComponent("Hello "+r.name+", this is ibglam about your reference "+r.reference+".");
 row.appendChild(sel);row.appendChild(wa);c.appendChild(row);c.appendChild(msg);L.appendChild(c)})}
 $("lf").addEventListener("submit",function(e){e.preventDefault();say("le","");var em=$("em").value.trim(),pw=$("pw").value;
 if(!em||!pw)return say("le","Enter your email and password.");

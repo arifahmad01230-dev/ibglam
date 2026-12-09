@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ibglam | Makeup</title>
+<meta name="claude:search" content="ibglam is a makeup artist business offering casual, luxe and bridal makeup in Kano and Abuja, at the studio, at home or interstate. Visitors read the pricelist and policy, book an appointment, order makeup products and track their booking. Elegant berry and gold design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -91,9 +92,22 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
 .cat{transition:opacity .7s ease var(--d,0ms),transform .35s ease,box-shadow .35s ease}
 .cat:hover{transform:translateY(-6px);box-shadow:0 20px 40px -22px rgba(0,0,0,.4)}
 .grid2{display:grid;gap:0 1rem}
+.keep{border:1.5px dashed var(--gold);border-radius:1rem;padding:1.1rem 1.25rem;margin:0 0 1.25rem}
+.keep p{margin:.35rem 0}
+.keep .keep-t{font:700 1.15rem "Bodoni Moda",Georgia,serif;margin:0 0 .4rem}
+.keep .btn{margin-top:.6rem}
+.seg{display:flex;gap:.6rem;justify-content:center;margin:0 0 1.5rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:none}
+.pk{padding:1.25rem 0;border-top:1px solid var(--line)}.pk:first-child{border-top:0;padding-top:0}
+.pk h3{font-size:1.7rem}
+.pk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.pk-c span{display:block;font-size:.85rem}.pk-c b{font:500 1.35rem "Bodoni Moda",Georgia,serif}
+.pol{max-width:44rem;margin:0 auto;text-align:left}
+.pol h3{font-size:1.5rem;color:var(--gold);margin:1.6rem 0 .4rem}.pol ul{margin:.3rem 0;padding-left:1.2rem;color:var(--muted)}.pol li{margin:.3rem 0}
+#est{font-weight:700;margin:0 0 1rem}
 body{text-align:center}
 .bar{flex-direction:column;justify-content:center;gap:.5rem}
-nav{justify-content:center}
+nav{justify-content:center;flex-wrap:wrap}
 h1,.lead{margin-inline:auto}
 .shades,.actions,.chips,.dots{justify-content:center}
 .cat{align-items:center}.cat .btn{align-self:center}
@@ -110,7 +124,7 @@ form.card .btn{display:block;margin:.5rem auto 0}
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="#home">ibglam</a>
-  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#book">Book</a><a href="#order">Order</a><a href="#track">Track</a></nav>
+  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#book">Book</a><a href="#shop">Shop</a><a href="#order">Order</a><a href="#track">Track</a><a href="#policy">Policy</a></nav>
 </div></header>
 
 <main>
@@ -118,14 +132,14 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <div class="hero"><i class="orb o1"></i><i class="orb o2"></i><div class="wrap">
     <p class="eyebrow">Makeup · Beauty</p>
     <h1>Glam that looks like <em>you.</em></h1>
-    <p class="lead">Premium makeup for every skin tone. Choose your products, place your order in minutes and follow it from request to delivery.</p>
+    <p class="lead">Professional makeup artistry in Kano and Abuja. Book the studio, a home visit or an interstate trip, and follow your booking from request to confirmation.</p>
     <div class="shades" role="group" aria-label="Choose a shade" id="shades"></div>
     <p class="sname" id="sname" aria-live="polite">Shade: Berry</p>
-    <div class="actions"><a class="btn" href="#shop">Shop makeup</a><a class="btn alt" href="#book">Book makeup</a><a class="btn alt" href="#order">Order products</a></div>
+    <div class="actions"><a class="btn" href="#book">Book makeup</a><a class="btn alt" href="#prices">See prices</a><a class="btn alt" href="#shop">Shop products</a></div>
   </div><div class="marquee" aria-hidden="true"><div class="mt" id="mt"></div></div></div>
   <div class="wrap sec">
-    <p class="eyebrow">How it works</p><h2>Ordering, made simple</h2>
-    <ol class="steps"><li>Browse the makeup categories and tell us what you want.</li><li>Submit your order and receive your reference number.</li><li>We confirm prices and delivery with you on WhatsApp.</li></ol>
+    <p class="eyebrow">How to book</p><h2>Book an appointment</h2>
+    <ol class="steps"><li>Choose your location: Kano or Abuja.</li><li>Pick your date.</li><li>Pick your time.</li><li>Choose Casual, Luxe or Bridal.</li><li>Choose Studio, Home service or Interstate.</li></ol>
   </div>
 </section>
 
@@ -135,18 +149,41 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <div class="cats" id="cats"></div>
 </div></section>
 
+<section data-view="prices" hidden><div class="wrap sec">
+  <p class="eyebrow">Services</p><h2>Pricelist</h2>
+  <div class="seg" id="cityseg" role="group" aria-label="Choose a city"></div>
+  <div class="card" id="plist"></div>
+  <p class="note" style="max-width:36rem;margin:1.25rem auto">Extra charges apply on Asoke and Sego. Transportation and accommodation are paid by the client for interstate services. Outskirts of town attract extra charges for transportation. A 50% deposit or full payment confirms your booking.</p>
+  <a class="btn" href="#book">Book an appointment</a>
+</div></section>
+
+<section data-view="policy" hidden><div class="wrap sec">
+  <p class="eyebrow">ibglam</p><h2>Our policy</h2>
+  <div class="pol">
+    <h3>1. Payment</h3><ul><li>A 50% deposit or full payment is required to confirm your booking.</li></ul>
+    <h3>2. Workplace</h3><ul><li>ibglam opens at 10:00 am and closes at 7:00 pm.</li><li>A 30-minute grace period applies. After that, a ₦5,000 lateness fee applies for every hour.</li><li>Appointments before 10:00 am attract extra charges.</li><li>Walk-in services are available.</li><li>Clients should come alone, except nursing mothers, who may bring a nanny.</li></ul>
+    <h3>3. Media and social media</h3><ul><li>We may post photos and videos of clients on our social media at our discretion. Clients who do not want to appear online should tell us before the session.</li><li>We do not send photos or videos to clients ourselves. Clients may take as many pictures and videos as they like in the studio, or screenshot or record them from our Instagram page once posted.</li></ul>
+    <h3>4. Asoke, gele and sego</h3><ul><li>Asoke, gele and sego attract an extra charge.</li></ul>
+    <h3>5. Refunds and cancellations</h3><ul><li>You can cancel a booking at any time. A 50% cancellation charge applies to any booking cancelled less than 1 week before the appointment date. The charge is deducted from the total price of the package, whether or not you have paid in full.</li><li>Failing to call or show up on your appointment date attracts a 50% penalty on the total price of the package you chose.</li></ul>
+    <p style="text-align:center;margin-top:2rem" class="note">Thank you for choosing ibglam.</p>
+  </div>
+</div></section>
+
 <section data-view="book" hidden><div class="wrap sec">
   <p class="eyebrow">Book</p><h2>Book your makeup</h2>
-  <p class="lead">Choose your look, date and time. Sending this request does not confirm the appointment. We reply on WhatsApp to confirm availability and any deposit.</p>
+  <p class="lead">Choose your location, look, date and time. Sending this request does not confirm the appointment. A 50% deposit or full payment confirms your booking. Please read our <a href="#policy">policy</a>.</p>
   <form class="card" id="bform" novalidate>
-    <fieldset><legend>Choose a service</legend><div class="chips" id="bsvc"></div></fieldset>
+    <fieldset><legend>Location</legend><div class="chips" id="bcity"></div></fieldset>
+    <fieldset><legend>Look</legend><div class="chips" id="bpkg"></div></fieldset>
+    <fieldset><legend>Where should we do it?</legend><div class="chips" id="btype"></div></fieldset>
+    <p id="est" aria-live="polite"></p>
     <div class="grid2">
       <div><label class="l" for="bdate">Preferred date</label><input class="f" id="bdate" type="date"></div>
-      <div><label class="l" for="btime">Preferred time</label><select class="f" id="btime"><option>Morning (8am to 12pm)</option><option>Afternoon (12pm to 4pm)</option><option>Evening (4pm to 8pm)</option></select></div>
+      <div><label class="l" for="btime">Preferred time</label><select class="f" id="btime"><option>10:00 am to 1:00 pm</option><option>1:00 pm to 4:00 pm</option><option>4:00 pm to 7:00 pm</option><option>Before 10am (extra charge)</option></select></div>
     </div>
     <label class="l" for="bname">Full name</label><input class="f" id="bname" autocomplete="name">
     <label class="l" for="bphone">WhatsApp number</label><input class="f" id="bphone" type="tel" autocomplete="tel" placeholder="0806 000 0000">
-    <label class="l" for="bloc">Location of the session</label><input class="f" id="bloc" placeholder="City and area or venue">
+    <div id="locw"><label class="l" for="bloc">Address of the session</label><input class="f" id="bloc" placeholder="Area, street and landmark"></div>
     <label class="l" for="bnote">The look you have in mind (optional)</label><textarea class="f" id="bnote" placeholder="For example: soft glam with a berry lip"></textarea>
     <p class="err" id="berr" role="alert" hidden></p>
     <button class="btn" type="submit">Send booking request</button>
@@ -154,7 +191,8 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <div class="card" id="bdone" hidden>
     <p class="eyebrow">Request received</p><p class="note" style="margin:0">Your booking reference</p>
     <div class="ref" id="bref"></div>
-    <p>Keep this reference. Tap the button to send your request to us on WhatsApp so we can confirm your appointment.</p>
+    <div class="keep" role="note"><p class="keep-t">Save your reference now</p><p>Take a screenshot of this page, or copy the reference and keep it somewhere safe. You will need it, with your phone number, to track your booking.</p><p class="note">Keep it private. Anyone with your reference and phone number can see your booking, so please don&rsquo;t post it or share it with anyone except ibglam.</p><button class="btn alt copy" type="button" data-copy="bref">Copy reference</button></div>
+    <p>Then send your request to us on WhatsApp so we can confirm your appointment.</p>
     <div class="actions"><a class="btn" id="bwa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="#track">Track booking</a></div>
   </div>
 </div></section>
@@ -175,7 +213,8 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <div class="card" id="done" hidden>
     <p class="eyebrow">Request received</p><p class="note" style="margin:0">Your order reference</p>
     <div class="ref" id="dref"></div>
-    <p>Keep this reference. Tap the button to send your order to us on WhatsApp so we can confirm it.</p>
+    <div class="keep" role="note"><p class="keep-t">Save your reference now</p><p>Take a screenshot of this page, or copy the reference and keep it somewhere safe. You will need it, with your phone number, to track your order.</p><p class="note">Keep it private. Anyone with your reference and phone number can see your order, so please don&rsquo;t post it or share it with anyone except ibglam.</p><button class="btn alt copy" type="button" data-copy="dref">Copy reference</button></div>
+    <p>Then send your order to us on WhatsApp so we can confirm it.</p>
     <div class="actions"><a class="btn" id="dwa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="#track">Track order</a></div>
   </div>
 </div></section>
@@ -200,9 +239,8 @@ form.card .btn{display:block;margin:.5rem auto 0}
 </div></section>
 </main>
 
-<footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">WhatsApp 0806 132 7908</a> · <a href="admin.html">Admin</a></div></footer>
+<footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">WhatsApp 0806 132 7908</a></div></footer>
 
-<script>window.IBG_API={url:"https://nyqfthvtjtldngbzlrdo.supabase.co/functions/v1/",key:"sb_publishable_gAHONB-eJx8K5eVXhUpxHg_jS1zU4rB"};</script>
 <script>
 (function(){
 var WA="2348061327908",$=function(i){return document.getElementById(i)};
@@ -257,21 +295,37 @@ $("dref").textContent=ref;$("dwa").href="https://wa.me/"+WA+"?text="+encodeURICo
 $("form").hidden=true;$("done").hidden=false;window.scrollTo(0,0)});
 });
 /* booking */
-var BSV=["Bridal makeup","Glam or event makeup","Photoshoot makeup","Makeup lesson"],BST=["Request sent","Confirmed by ibglam","Details and deposit agreed","Appointment completed"];
-BSV.forEach(function(s,i){var l=mk("label","chip"),k=mk("input");k.type="radio";k.name="bs";k.value=s;if(!i)k.checked=true;l.appendChild(k);l.appendChild(document.createTextNode(s));$("bsvc").appendChild(l)});
+var CITIES=["Kano","Abuja"],TYPES=["Studio","Home service","Inter-state"],BST=["Request sent","Confirmed by ibglam","Details and deposit agreed","Appointment completed"];
+var PR={Kano:[["Casual","",[20,45,100]],["Casual Luxe","by head artist",[35,60,120]],["Bridal Glam","",[80,120,200]]],Abuja:[["Casual Glam","",[30,60,100]],["Luxe Glam","head artist",[50,75,120]],["Bridal Glam","",[95,150,200]]]};
+function money(k){return "\u20A6"+k+",000"}
+function pick(id){var x=document.querySelector("#"+id+" input:checked");return x?x.value:""}
+function radios(id,name,vals,fn){var box=$(id);box.textContent="";vals.forEach(function(v,i){var l=mk("label","chip"),k=mk("input");k.type="radio";k.name=name;k.value=v;if(!i)k.checked=true;k.onchange=fn;l.appendChild(k);l.appendChild(document.createTextNode(v));box.appendChild(l)})}
+function est(){var pk=PR[pick("bcity")].filter(function(p){return p[0]===pick("bpkg")})[0],t=TYPES.indexOf(pick("btype"));
+$("est").textContent=pk?"Starting price: "+money(pk[2][t])+". The final price is confirmed on WhatsApp.":"";$("locw").hidden=pick("btype")==="Studio"}
+function pkgs(){radios("bpkg","bp",PR[pick("bcity")].map(function(p){return p[0]}),est);est()}
+radios("bcity","bc",CITIES,pkgs);radios("btype","bt",TYPES,est);pkgs();
+function drawPrices(c){document.querySelectorAll("#cityseg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.c===c))});
+var L=$("plist");L.textContent="";PR[c].forEach(function(p){var d=mk("div","pk");d.appendChild(mk("h3",0,p[0]));if(p[1])d.appendChild(mk("span","note",p[1]));
+var g=mk("div","pk-g");TYPES.forEach(function(t,i){var x=mk("div","pk-c");x.appendChild(mk("span","note",t));x.appendChild(mk("b",0,money(p[2][i])));g.appendChild(x)});d.appendChild(g);L.appendChild(d)})}
+CITIES.forEach(function(c){var b=mk("button","btn alt",c);b.type="button";b.dataset.c=c;b.onclick=function(){drawPrices(c)};$("cityseg").appendChild(b)});drawPrices("Kano");
 $("bdate").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 $("bform").addEventListener("submit",function(e){e.preventDefault();$("berr").hidden=true;
-var svc=document.querySelector("#bsvc input:checked").value,date=$("bdate").value,time=$("btime").value,name=$("bname").value.trim(),phone=$("bphone").value.trim(),loc=$("bloc").value.trim(),note=$("bnote").value.trim();
+var city=pick("bcity"),pkg=pick("bpkg"),type=pick("btype"),date=$("bdate").value,time=$("btime").value,name=$("bname").value.trim(),phone=$("bphone").value.trim(),note=$("bnote").value.trim(),loc=type==="Studio"?"Studio, "+city:$("bloc").value.trim();
 if(!date)return fail("berr","Choose your preferred date.");
 if(!name)return fail("berr","Enter your full name.");
 if(digits(phone).length<10)return fail("berr","Enter a valid WhatsApp number.");
-if(!loc)return fail("berr","Enter the location of the session.");
+if(!loc)return fail("berr","Enter the address of the session.");
+var svc=pkg+", "+type+" ("+city+")";
 var b={phone:digits(phone).slice(-10),name:name,summary:svc+" on "+date+", "+time+", at "+loc+"."+(note?" Look: "+note:""),stages:BST,stage:0,at:Date.now()};
 submit("booking",{name:name,phone:phone,service:svc,preferred_date:date,preferred_time:time,location:loc,note:note},b,"IBB","berr",function(ref){
 var msg="Hello ibglam, I would like to book a makeup appointment. Reference: "+ref+". Name: "+name+". Service: "+svc+". Date: "+date+", "+time+". Location: "+loc+"."+(note?" Look: "+note:"");
 $("bref").textContent=ref;$("bwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 $("bform").hidden=true;$("bdone").hidden=false;window.scrollTo(0,0)});
 });
+/* copy */
+document.querySelectorAll(".copy").forEach(function(b){b.onclick=function(){var t=$(b.dataset.copy).textContent,ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy reference"},2000)};
+function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Press and hold the reference to copy"}document.body.removeChild(a)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}});
 /* track */
 var OS=["received","confirmed","packed","out_for_delivery","delivered"],BS=["received","confirmed","deposit_agreed","completed"];
 function showRes(o){var S=o.stages||STAGES;$("rref").textContent=o.ref;$("rstat").textContent=o.cancelled?"Cancelled":S[o.stage];

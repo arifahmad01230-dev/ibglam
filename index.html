@@ -181,10 +181,10 @@ form.card .btn{display:block;margin:.5rem auto 0}
       <div><label class="l" for="bdate">Preferred date</label><input class="f" id="bdate" type="date"></div>
       <div><label class="l" for="btime">Preferred time</label><select class="f" id="btime"><option>10:00 am to 1:00 pm</option><option>1:00 pm to 4:00 pm</option><option>4:00 pm to 7:00 pm</option><option>Before 10am (extra charge)</option></select></div>
     </div>
-    <label class="l" for="bname">Full name</label><input class="f" id="bname" autocomplete="name">
-    <label class="l" for="bphone">WhatsApp number</label><input class="f" id="bphone" type="tel" autocomplete="tel" placeholder="0806 000 0000">
-    <div id="locw"><label class="l" for="bloc">Address of the session</label><input class="f" id="bloc" placeholder="Area, street and landmark"></div>
-    <label class="l" for="bnote">The look you have in mind (optional)</label><textarea class="f" id="bnote" placeholder="For example: soft glam with a berry lip"></textarea>
+    <label class="l" for="bname">Full name</label><input class="f" id="bname" maxlength="120" autocomplete="name">
+    <label class="l" for="bphone">WhatsApp number</label><input class="f" id="bphone" maxlength="30" type="tel" autocomplete="tel" placeholder="0806 000 0000">
+    <div id="locw"><label class="l" for="bloc">Address of the session</label><input class="f" id="bloc" maxlength="300" placeholder="Area, street and landmark"></div>
+    <label class="l" for="bnote">The look you have in mind (optional)</label><textarea class="f" id="bnote" maxlength="1000" placeholder="For example: soft glam with a berry lip"></textarea>
     <p class="err" id="berr" role="alert" hidden></p>
     <button class="btn" type="submit">Send booking request</button>
   </form>
@@ -203,10 +203,10 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <form class="card" id="form" novalidate>
     <fieldset><legend>What are you looking for?</legend><div class="chips" id="chips"></div></fieldset>
     <label class="l" for="items">Products and shades</label>
-    <textarea class="f" id="items" placeholder="For example: 2 matte lipsticks in a deep berry, 1 foundation for medium skin"></textarea>
-    <label class="l" for="name">Full name</label><input class="f" id="name" autocomplete="name">
-    <label class="l" for="phone">WhatsApp number</label><input class="f" id="phone" type="tel" autocomplete="tel" placeholder="0806 000 0000">
-    <label class="l" for="addr">Delivery city and address</label><input class="f" id="addr" autocomplete="street-address">
+    <textarea class="f" id="items" maxlength="2000" placeholder="For example: 2 matte lipsticks in a deep berry, 1 foundation for medium skin"></textarea>
+    <label class="l" for="name">Full name</label><input class="f" id="name" maxlength="120" autocomplete="name">
+    <label class="l" for="phone">WhatsApp number</label><input class="f" id="phone" maxlength="30" type="tel" autocomplete="tel" placeholder="0806 000 0000">
+    <label class="l" for="addr">Delivery city and address</label><input class="f" id="addr" maxlength="300" autocomplete="street-address">
     <p class="err" id="err" role="alert" hidden></p>
     <button class="btn" type="submit">Submit order request</button>
   </form>
@@ -239,8 +239,9 @@ form.card .btn{display:block;margin:.5rem auto 0}
 </div></section>
 </main>
 
-<footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">WhatsApp 0806 132 7908</a></div></footer>
+<footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">WhatsApp 0806 132 7908</a> · <a href="admin.html">Admin</a></div></footer>
 
+<script>window.IBG_API={url:"https://nyqfthvtjtldngbzlrdo.supabase.co/functions/v1/",key:"sb_publishable_gAHONB-eJx8K5eVXhUpxHg_jS1zU4rB"};</script>
 <script>
 (function(){
 var WA="2348061327908",$=function(i){return document.getElementById(i)};
@@ -285,9 +286,9 @@ function fail(id,m){var e=$(id);e.textContent=m;e.hidden=false}
 $("form").addEventListener("submit",function(e){e.preventDefault();$("err").hidden=true;
 var cats=[].slice.call(document.querySelectorAll("#chips input:checked")).map(function(i){return i.value}),items=$("items").value.trim(),name=$("name").value.trim(),phone=$("phone").value.trim(),addr=$("addr").value.trim();
 if(!cats.length&&!items)return fail("err","Choose a category or describe what you want.");
-if(!name)return fail("err","Enter your full name.");
+if(name.length<2)return fail("err","Enter your full name.");
 if(digits(phone).length<10)return fail("err","Enter a valid WhatsApp number.");
-if(!addr)return fail("err","Enter your delivery city and address.");
+if(addr.length<5)return fail("err","Enter your delivery city and address.");
 var o={phone:digits(phone).slice(-10),name:name,cats:cats,items:items,addr:addr,at:Date.now(),stage:0};
 submit("order",{name:name,phone:phone,address:addr,categories:cats,items:items},o,"IBO","err",function(ref){
 var msg="Hello ibglam, I just placed an order request. Reference: "+ref+". Name: "+name+". Categories: "+(cats.join(", ")||"none")+". Items: "+(items||"see categories")+". Delivery: "+addr+".";
@@ -312,7 +313,7 @@ $("bdate").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOSt
 $("bform").addEventListener("submit",function(e){e.preventDefault();$("berr").hidden=true;
 var city=pick("bcity"),pkg=pick("bpkg"),type=pick("btype"),date=$("bdate").value,time=$("btime").value,name=$("bname").value.trim(),phone=$("bphone").value.trim(),note=$("bnote").value.trim(),loc=type==="Studio"?"Studio, "+city:$("bloc").value.trim();
 if(!date)return fail("berr","Choose your preferred date.");
-if(!name)return fail("berr","Enter your full name.");
+if(name.length<2)return fail("berr","Enter your full name.");
 if(digits(phone).length<10)return fail("berr","Enter a valid WhatsApp number.");
 if(!loc)return fail("berr","Enter the address of the session.");
 var svc=pkg+", "+type+" ("+city+")";

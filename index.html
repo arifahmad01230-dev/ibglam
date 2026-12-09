@@ -92,6 +92,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
 .cat{transition:opacity .7s ease var(--d,0ms),transform .35s ease,box-shadow .35s ease}
 .cat:hover{transform:translateY(-6px);box-shadow:0 20px 40px -22px rgba(0,0,0,.4)}
 .grid2{display:grid;gap:0 1rem}
+.demo{background:var(--accent);color:#fff;padding:.7rem 1rem;font-size:.9rem;font-weight:700;text-align:center}
 .keep{border:1.5px dashed var(--gold);border-radius:1rem;padding:1.1rem 1.25rem;margin:0 0 1.25rem}
 .keep p{margin:.35rem 0}
 .keep .keep-t{font:700 1.15rem "Bodoni Moda",Georgia,serif;margin:0 0 .4rem}
@@ -122,6 +123,7 @@ form.card .btn{display:block;margin:.5rem auto 0}
 </style>
 </head>
 <body>
+<div class="demo" id="demo" hidden>Preview only. Orders and bookings made on this page are not sent to ibglam and will not appear in the admin page. Please use the official ibglam website to order or book.</div>
 <header><div class="wrap bar">
   <a class="logo" href="#home">ibglam</a>
   <nav aria-label="Main"><a href="#prices">Prices</a><a href="#book">Book</a><a href="#shop">Shop</a><a href="#order">Order</a><a href="#track">Track</a><a href="#policy">Policy</a></nav>
@@ -246,6 +248,7 @@ form.card .btn{display:block;margin:.5rem auto 0}
 (function(){
 var WA="2348061327908",$=function(i){return document.getElementById(i)};
 var API=window.IBG_API||null;
+if(!API)$("demo").hidden=false;
 function call(path,body){return fetch(API.url+path,{method:"POST",headers:{"Content-Type":"application/json",apikey:API.key},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})}
 function submit(kind,payload,local,prefix,errId,done){
 var isO=kind==="order",btn=document.querySelector(isO?"#form button[type=submit]":"#bform button[type=submit]");

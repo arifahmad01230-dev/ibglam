@@ -195,7 +195,8 @@ form.card .btn{display:block;margin:.5rem auto 0}
     <div class="ref" id="bref"></div>
     <div class="keep" role="note"><p class="keep-t">Save your reference now</p><p>Take a screenshot of this page, or copy the reference and keep it somewhere safe. You will need it, with your phone number, to track your booking.</p><p class="note">Keep it private. Anyone with your reference and phone number can see your booking, so please don&rsquo;t post it or share it with anyone except ibglam.</p><button class="btn alt copy" type="button" data-copy="bref">Copy reference</button></div>
     <p>Then send your request to us on WhatsApp so we can confirm your appointment.</p>
-    <div class="actions"><a class="btn" id="bwa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="#track">Track booking</a></div>
+    <p class="note" id="bcontact"></p>
+    <div class="actions"><a class="btn" id="bwa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" id="bcall">Call</a><a class="btn alt" href="#track">Track booking</a></div>
   </div>
 </div></section>
 
@@ -203,6 +204,7 @@ form.card .btn{display:block;margin:.5rem auto 0}
   <p class="eyebrow">Order</p><h2>Place your order</h2>
   <p class="lead">Submitting this form does not charge you. We reply on WhatsApp to confirm your items, price and delivery.</p>
   <form class="card" id="form" novalidate>
+    <fieldset><legend>Branch</legend><div class="chips" id="ocity"></div></fieldset>
     <fieldset><legend>What are you looking for?</legend><div class="chips" id="chips"></div></fieldset>
     <label class="l" for="items">Products and shades</label>
     <textarea class="f" id="items" maxlength="2000" placeholder="For example: 2 matte lipsticks in a deep berry, 1 foundation for medium skin"></textarea>
@@ -217,7 +219,8 @@ form.card .btn{display:block;margin:.5rem auto 0}
     <div class="ref" id="dref"></div>
     <div class="keep" role="note"><p class="keep-t">Save your reference now</p><p>Take a screenshot of this page, or copy the reference and keep it somewhere safe. You will need it, with your phone number, to track your order.</p><p class="note">Keep it private. Anyone with your reference and phone number can see your order, so please don&rsquo;t post it or share it with anyone except ibglam.</p><button class="btn alt copy" type="button" data-copy="dref">Copy reference</button></div>
     <p>Then send your order to us on WhatsApp so we can confirm it.</p>
-    <div class="actions"><a class="btn" id="dwa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="#track">Track order</a></div>
+    <p class="note" id="dcontact"></p>
+    <div class="actions"><a class="btn" id="dwa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" id="dcall">Call</a><a class="btn alt" href="#track">Track order</a></div>
   </div>
 </div></section>
 
@@ -241,12 +244,14 @@ form.card .btn{display:block;margin:.5rem auto 0}
 </div></section>
 </main>
 
-<footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">WhatsApp 0806 132 7908</a> · <a href="admin.html">Admin</a></div></footer>
+<footer><div class="wrap">© ibglam. Makeup &amp; beauty. <a href="https://www.instagram.com/ibglam" target="_blank" rel="noopener">@ibglam</a> · Kano: <a href="https://wa.me/2348065555470" target="_blank" rel="noopener">0806 555 5470</a> · Abuja: <a href="https://wa.me/2348061327908" target="_blank" rel="noopener">0806 132 7908</a> · <a href="admin.html">Admin</a></div></footer>
 
 <script>window.IBG_API={url:"https://nyqfthvtjtldngbzlrdo.supabase.co/functions/v1/",key:"sb_publishable_gAHONB-eJx8K5eVXhUpxHg_jS1zU4rB"};</script>
 <script>
 (function(){
-var WA="2348061327908",$=function(i){return document.getElementById(i)};
+var LINES={Kano:{wa:"2348065555470",show:"0806 555 5470"},Abuja:{wa:"2348061327908",show:"0806 132 7908"}},$=function(i){return document.getElementById(i)};
+function line(c){return LINES[c]||LINES.Abuja}
+function cityOf(t){var m=/Branch: (Kano|Abuja)/.exec(t||"")||/\((Kano|Abuja)\)/.exec(t||"");return m?m[1]:""}
 var API=window.IBG_API||null;
 if(!API)$("demo").hidden=false;
 function call(path,body){return fetch(API.url+path,{method:"POST",headers:{"Content-Type":"application/json",apikey:API.key},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})}
@@ -292,10 +297,12 @@ if(!cats.length&&!items)return fail("err","Choose a category or describe what yo
 if(name.length<2)return fail("err","Enter your full name.");
 if(digits(phone).length<10)return fail("err","Enter a valid WhatsApp number.");
 if(addr.length<5)return fail("err","Enter your delivery city and address.");
-var o={phone:digits(phone).slice(-10),name:name,cats:cats,items:items,addr:addr,at:Date.now(),stage:0};
-submit("order",{name:name,phone:phone,address:addr,categories:cats,items:items},o,"IBO","err",function(ref){
-var msg="Hello ibglam, I just placed an order request. Reference: "+ref+". Name: "+name+". Categories: "+(cats.join(", ")||"none")+". Items: "+(items||"see categories")+". Delivery: "+addr+".";
-$("dref").textContent=ref;$("dwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+var city=pick("ocity");if(!city)return fail("err","Choose your branch: Kano or Abuja.");
+var L=line(city),all=["Branch: "+city].concat(cats);
+var o={phone:digits(phone).slice(-10),name:name,cats:all,items:items,addr:addr,at:Date.now(),stage:0};
+submit("order",{name:name,phone:phone,address:addr,categories:all,items:items},o,"IBO","err",function(ref){
+var msg="Hello ibglam "+city+", I just placed an order request. Reference: "+ref+". Name: "+name+". Categories: "+(cats.join(", ")||"none")+". Items: "+(items||"see categories")+". Delivery: "+addr+".";
+$("dref").textContent=ref;$("dwa").href="https://wa.me/"+L.wa+"?text="+encodeURIComponent(msg);$("dwa").textContent="Send to "+city+" on WhatsApp";$("dcall").href="tel:+"+L.wa;$("dcall").textContent="Call "+city;$("dcontact").textContent="Your order goes to our "+city+" team: "+L.show;
 $("form").hidden=true;$("done").hidden=false;window.scrollTo(0,0)});
 });
 /* booking */
@@ -307,6 +314,7 @@ function radios(id,name,vals,fn){var box=$(id);box.textContent="";vals.forEach(f
 function est(){var pk=PR[pick("bcity")].filter(function(p){return p[0]===pick("bpkg")})[0],t=TYPES.indexOf(pick("btype"));
 $("est").textContent=pk?"Starting price: "+money(pk[2][t])+". The final price is confirmed on WhatsApp.":"";$("locw").hidden=pick("btype")==="Studio"}
 function pkgs(){radios("bpkg","bp",PR[pick("bcity")].map(function(p){return p[0]}),est);est()}
+radios("ocity","oc",CITIES,function(){});document.querySelector("#ocity input").checked=false;
 radios("bcity","bc",CITIES,pkgs);radios("btype","bt",TYPES,est);pkgs();
 function drawPrices(c){document.querySelectorAll("#cityseg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.c===c))});
 var L=$("plist");L.textContent="";PR[c].forEach(function(p){var d=mk("div","pk");d.appendChild(mk("h3",0,p[0]));if(p[1])d.appendChild(mk("span","note",p[1]));
@@ -322,8 +330,8 @@ if(!loc)return fail("berr","Enter the address of the session.");
 var svc=pkg+", "+type+" ("+city+")";
 var b={phone:digits(phone).slice(-10),name:name,summary:svc+" on "+date+", "+time+", at "+loc+"."+(note?" Look: "+note:""),stages:BST,stage:0,at:Date.now()};
 submit("booking",{name:name,phone:phone,service:svc,preferred_date:date,preferred_time:time,location:loc,note:note},b,"IBB","berr",function(ref){
-var msg="Hello ibglam, I would like to book a makeup appointment. Reference: "+ref+". Name: "+name+". Service: "+svc+". Date: "+date+", "+time+". Location: "+loc+"."+(note?" Look: "+note:"");
-$("bref").textContent=ref;$("bwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+var L=line(city),msg="Hello ibglam "+city+", I would like to book a makeup appointment. Reference: "+ref+". Name: "+name+". Service: "+svc+". Date: "+date+", "+time+". Location: "+loc+"."+(note?" Look: "+note:"");
+$("bref").textContent=ref;$("bwa").href="https://wa.me/"+L.wa+"?text="+encodeURIComponent(msg);$("bwa").textContent="Send to "+city+" on WhatsApp";$("bcall").href="tel:+"+L.wa;$("bcall").textContent="Call "+city;$("bcontact").textContent="Your booking goes to our "+city+" team: "+L.show;
 $("bform").hidden=true;$("bdone").hidden=false;window.scrollTo(0,0)});
 });
 /* copy */
@@ -335,12 +343,11 @@ var OS=["received","confirmed","packed","out_for_delivery","delivered"],BS=["rec
 function showRes(o){var S=o.stages||STAGES;$("rref").textContent=o.ref;$("rstat").textContent=o.cancelled?"Cancelled":S[o.stage];
 $("ritems").textContent=o.summary||((o.cats.length?o.cats.join(", ")+". ":"")+o.items).trim();
 var tl=$("rtl");tl.textContent="";S.forEach(function(s,i){tl.appendChild(mk("li",!o.cancelled&&i<=o.stage?"on":"",s))});
-$("rwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello ibglam, I would like an update on my order or booking. Reference: "+o.ref+".");
+var c=cityOf(o.summary||(o.cats||[]).join(" ")),L=line(c);$("rwa").href="https://wa.me/"+L.wa+"?text="+encodeURIComponent("Hello ibglam"+(c?" "+c:"")+", I would like an update on my order or booking. Reference: "+o.ref+".");$("rwa").textContent="Message "+(c||"Abuja")+" on WhatsApp ("+L.show+")";
 $("res").hidden=false}
 $("tform").addEventListener("submit",function(e){e.preventDefault();$("terr").hidden=true;$("res").hidden=true;
 var ref=$("tref").value.trim().toUpperCase(),ph=digits($("tphone").value).slice(-10);
 if(!ref||ph.length<10)return fail("terr","Enter your reference and WhatsApp number.");
-$("rwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello ibglam, please help me find my order. Reference: "+ref+".");
 var miss="We could not find that reference with that number. Check your details, or message us on WhatsApp.";
 if(!API){var o=(store()||[]).concat(bstore()||[]).filter(function(x){return x.ref===ref&&x.phone===ph})[0];return o?showRes(o):fail("terr",miss)}
 call("ibglam-track",{reference:ref,phone:ph}).then(function(r){
